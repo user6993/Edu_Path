@@ -24,7 +24,7 @@ export default function Home() {
             </div>
             <div className="hero-visual" aria-label="Illustration of a global study journey">
               <div className="globe-ring"><div className="globe"><span className="route-dot dot-one"></span><span className="route-dot dot-two"></span><span className="route-dot dot-three"></span><Globe2 size={82} /></div></div>
-              <div className="floating-card card-one"><strong>6+</strong><span>Study destinations</span></div>
+              <div className="floating-card card-one"><strong>5</strong><span>Study destinations</span></div>
               <div className="floating-card card-two"><strong>7</strong><span>Sample courses</span></div>
             </div>
           </div>

@@ -28,10 +28,18 @@ export default function Courses() {
   }, [q,country,level,duration,sort]);
   const clear = () => { setQ(''); setCountry(''); setLevel(''); setDuration(''); setSort(''); setParams({}); };
   const addCompare = (course) => {
-    if (selected.length >= 2) return navigate('/compare');
     const next = [...selected, course.id];
+    if (selected.includes(course.id)) return;
+    if (selected.length >= 2) {
+      navigate('/compare');
+      return;
+    }
+    if (selected.length === 1) {
+      setSelected(next);
+      navigate(`/compare?course1=${encodeURIComponent(selected[0])}&course2=${encodeURIComponent(course.id)}`);
+      return;
+    }
     setSelected(next);
-    if (next.length === 1) navigate(`/compare?course=${next[0]}`);
   };
   return (
     <>

@@ -11,11 +11,14 @@ const rows = [
 export default function Compare() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const initial = params.get('course');
-  const [leftId,setLeftId] = useState(initial && courses.some(c=>c.id===initial) ? initial : '');
-  const [rightId,setRightId] = useState('');
+  const initialLeft = params.get('course1') || params.get('course');
+  const initialRight = params.get('course2');
+  const validInitialLeft = initialLeft && courses.some(c=>c.id===initialLeft) ? initialLeft : '';
+  const validInitialRight = initialRight && courses.some(c=>c.id===initialRight) && initialRight !== validInitialLeft ? initialRight : '';
+  const [leftId,setLeftId] = useState(validInitialLeft);
+  const [rightId,setRightId] = useState(validInitialRight);
   const [differences,setDifferences] = useState(false);
-  const [message,setMessage] = useState(initial ? 'Choose a second course to begin comparing.' : 'Select two different programmes.');
+  const [message,setMessage] = useState(validInitialLeft && validInitialRight ? 'Comparison updated instantly.' : validInitialLeft ? 'Choose a second course to begin comparing.' : 'Select two different programmes.');
   useEffect(()=>{ document.title='Compare Courses | EduPath'; },[]);
   const left = courses.find(c=>c.id===leftId);
   const right = courses.find(c=>c.id===rightId);
@@ -45,6 +48,7 @@ export default function Compare() {
           <label><span>Course 2</span><select value={rightId} onChange={e=>chooseRight(e.target.value)}><option value="">Select a course</option>{courses.map(c=><option key={c.id} value={c.id} disabled={c.id===leftId}>{c.name} — {c.university}</option>)}</select></label>
         </div>
         <div className="comparison-toolbar"><p className="validation-message" role="status">{message}</p><label className="toggle"><input type="checkbox" checked={differences} onChange={e=>setDifferences(e.target.checked)} /><span className="toggle-track"></span> Differences only</label></div>
+        <p className="currency-note">Sample fees are shown in each course's listed currency. No currency conversion is applied.</p>
         <div className="table-wrap">
           <table className="comparison-table">
             <thead><tr><th scope="col">Comparison</th><th scope="col"><span>Course 1</span><strong>{left ? left.name : 'Not selected'}</strong></th><th scope="col"><span>Course 2</span><strong>{right ? right.name : 'Not selected'}</strong></th></tr></thead>

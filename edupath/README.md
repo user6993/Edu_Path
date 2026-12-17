@@ -81,3 +81,12 @@ The counselling form has no backend and does not transmit or permanently store p
 - Programme data is static and stored locally.
 - Enquiry confirmation is client-side demonstration only.
 - No live university, visa or admission API is used.
+
+## Assignment test checklist
+- Verified home navigation, course search and all CTA routes.
+- Verified combined course search and filters, sorting, clear filters and empty state.
+- Verified course details modal and two-course selection flow.
+- Verified duplicate blocking, reset, Differences Only and "Not listed" values.
+- Verified counselling required fields, email validation, selected-course population and success confirmation.
+- Verified all five destinations and direct SPA route navigation.
+- Verified production build and lint before submission.
